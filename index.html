@@ -1,4 +1,6 @@
 <!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lolev · Julian Date Converter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -194,14 +196,39 @@
   }
   footer .signoff a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; transition: border-color 200ms; }
   footer .signoff a:hover { border-bottom-color: var(--ink); }
+  footer .signoff .sep { color: var(--line); margin: 0 0.25rem; }
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: none; }
   }
-  @media (max-width: 480px) {
-    .row { grid-template-columns: 1fr; gap: 0.75rem; }
-    .row-label { padding-top: 0; }
+  @media (max-width: 600px) {
+    main { padding: 2rem 1.25rem 3.5rem; }
+    header {
+      flex-direction: column; align-items: flex-start; gap: 0.85rem;
+      margin-bottom: 3rem;
+    }
+    .brand svg { width: 28px; }
+    .brand .word { font-size: 0.7rem; letter-spacing: 0.22em; }
+    .meta { font-size: 0.62rem; letter-spacing: 0.14em; }
+    .hero { margin-bottom: 3.5rem; }
+    .label { font-size: 0.6rem; letter-spacing: 0.22em; gap: 0.5rem; }
+    .label::before, .label::after { width: 0.85rem; }
+    .yddd { font-size: clamp(3.75rem, 24vw, 6.5rem); margin-top: 1rem; }
+    .date { font-size: 1rem; margin-top: 1rem; }
+    .row {
+      grid-template-columns: 1fr; gap: 0.75rem;
+      padding: 1.5rem 0;
+    }
+    .row-label { padding-top: 0; font-size: 0.6rem; letter-spacing: 0.2em; }
+    output { font-size: 1.35rem; }
+    footer {
+      margin-top: 3rem; font-size: 0.58rem; letter-spacing: 0.18em;
+    }
+    footer .dot { margin: 0 0.4rem; }
+    footer .signoff { font-size: 0.78rem; letter-spacing: 0.02em; }
+    .cal { max-width: none; padding: 0.85rem; }
+    .cal-day { font-size: 0.72rem; padding: 0.45rem 0; }
   }
 </style>
 
@@ -247,7 +274,7 @@
 
   <footer>
     <div>Y = last digit of year<span class="dot">·</span>DDD = day of year</div>
-    <div class="signoff">Brewed in Pittsburgh <a href="https://lolev.beer">lolev.beer</a></div>
+    <div class="signoff">Brewed in Pittsburgh <a href="https://lolev.beer">lolev.beer</a> <span class="sep">·</span> <a href="https://github.com/lolevbeer/julian">source</a></div>
   </footer>
 </main>
 
